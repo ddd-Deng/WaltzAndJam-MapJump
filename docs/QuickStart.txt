@@ -1,0 +1,39 @@
+MapJump | Waltz and Jam | Windows x64 · Steam
+https://github.com/ddd-Deng/WaltzAndJam-MapJump
+
+中文说明在下方。
+
+1. Back up your save, close the game and keep Steam running.
+2. Right-click Waltz and Jam in your Steam library. Choose Manage > Browse local files.
+3. Extract MapJump.exe into that folder, next to WaltzAndJam.exe. Keep the filename.
+4. Run MapJump.exe each time you want the mod. The Steam Play button still starts the original game.
+
+Open the area map from the normal menu and point to a room.
+F6  Jump to the map cursor. You don't have to stand at a warp station.
+F7  Go back to the previous departure position in this session.
+F8  Cycle overlapping rooms. Keep the cursor still and press F6 within 6 seconds.
+Use Fn if your keyboard uses the function row for media controls.
+
+Cross-region travel may autosave or change your checkpoint. F7 only restores position.
+Multi-level rooms can put you on the wrong floor. Avoid skipping story events.
+Tested on Steam build 27499768. First run requires write access to a local NTFS game folder.
+MapJump_Data is a directory junction to the original data. Never empty it.
+To play without the mod, launch from Steam. Both launch methods use the same saves.
+
+磕磕绊绊圆舞曲 · 地图传送
+
+1. 先备份存档，退出游戏，保持 Steam 登录。
+2. 在 Steam 库中右键游戏，选择「管理」→「浏览本地文件」。
+3. 解压，把 MapJump.exe 和 WaltzAndJam.exe 放在同一层。请保留文件名。
+4. 想使用传送时，双击 MapJump.exe 启动。也可以给它创建桌面快捷方式。
+   从 Steam 点「开始游戏」仍然进入原版。两种方式共用存档。
+
+打开普通菜单里的区域地图，把游戏光标移到房间内。
+F6  传送到光标位置，无需先找传送站。
+F7  返回本次启动期间上一次传送的出发位置。
+F8  切换重叠房间。保持光标不动，在 6 秒内按 F6 确认。
+部分笔记本需要配合 Fn 使用。
+
+跨区可能自动保存或改变复活点。F7 只能返回位置。多层地图可能落到其他楼层，请留意剧情触发区域。
+测试版本为 Steam Build 27499768。首次启动需要在本地 NTFS 游戏目录创建联接的权限。
+MapJump_Data 指向原版数据目录，请勿清空里面的文件。

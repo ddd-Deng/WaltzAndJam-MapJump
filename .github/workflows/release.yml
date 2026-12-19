@@ -1,0 +1,60 @@
+name: Windows build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build the launcher and package
+        shell: pwsh
+        run: |
+          ./build.ps1
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $version = (Get-Item ./build/MapJump.exe).VersionInfo.ProductVersion
+            if ($env:GITHUB_REF_NAME -ne "v$version") { throw 'Tag and executable version differ' }
+          }
+      - name: Test the packaged launcher
+        shell: pwsh
+        run: ./tests/smoke.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.ref_type == 'tag'
+        with:
+          name: release-files
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-files
+          path: dist
+      - name: Publish the tested ZIP and its SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check WaltzAndJam-MapJump.zip.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "MapJump $GITHUB_REF_NAME" \
+            --notes $'**Download WaltzAndJam-MapJump.zip below.** Extract MapJump.exe next to WaltzAndJam.exe. Start Steam, launch MapJump.exe, then open the area map and press F6. F7 returns and F8 cycles rooms. Back up your save before use.\n\n**下载下方的 WaltzAndJam-MapJump.zip**，解压后把 MapJump.exe 放在 WaltzAndJam.exe 旁边。保持 Steam 登录，通过 MapJump.exe 启动。区域地图按 F6 传送，F7 返回，F8 切换重叠房间。使用前请备份存档。' \
+            WaltzAndJam-MapJump.zip WaltzAndJam-MapJump.zip.sha256

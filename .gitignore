@@ -1,0 +1,15 @@
+/build/
+/dist/
+/test/
+/backup/
+*_Data/
+*.exe
+*.dll
+*.log
+*.lnk
+*.zip
+*.o
+*.obj
+*.dat
+.vscode/
+.idea/
