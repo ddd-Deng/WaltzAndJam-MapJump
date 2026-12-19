@@ -1,8 +1,9 @@
-#Requires -Version 7.0
+#Requires -Version 7.2
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    $toolchain = (Get-Command g++.exe -CommandType Application).Source
+    # Windows runners have both MinGW and Strawberry Perl's copy of GCC on PATH.
+    $toolchain = (Get-Command g++.exe -CommandType Application | Select-Object -First 1).Source
     $windres = Join-Path (Split-Path -Parent $toolchain) 'windres.exe'
     $target = & $toolchain -dumpmachine
     if ($target -notmatch '^x86_64-w64-mingw32') { throw "Expected x64 MinGW-w64, found $target" }
